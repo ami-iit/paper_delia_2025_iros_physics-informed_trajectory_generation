@@ -43,6 +43,8 @@ ax.set(xticklabels=["$w=0$", "$w=1$", "$w=10$", "$w=20$"])
 plt.ylabel('RMSE (m/s)')
 plt.legend(["baseline"])
 
+fig.savefig(script_directory + '/../datasets/reproduce_plots/linear_vel_boxplot.pdf', bbox_inches='tight')
+
 # Angular velocity boxplot with broken y-axis
 fig, (ax1, ax2) = plt.subplots(2, 1, sharex=True, figsize=figsize, gridspec_kw={'height_ratios': [1, 3]})
 
@@ -80,8 +82,10 @@ ax2.plot((1 - d, 1 + d), (1 - d, 1 + d), **kwargs)  # bottom-right diagonal
 
 plt.legend(["baseline"], loc="lower left")
 
+fig.savefig(script_directory + '/../datasets/reproduce_plots/angular_vel_boxplot.pdf', bbox_inches='tight')
+
 # Plot base x vs y displacement to compare performance with and without correction
-figsize=(5, 4)
+figsize=(6, 2.5)
 fig = plt.figure(figsize=figsize)
 oldadh = scipy.io.loadmat(script_directory + '/../datasets/reproduce_plots/oldadh.mat')
 piadh_10x_no_pid = scipy.io.loadmat(script_directory + '/../datasets/reproduce_plots/piadh_no_pid.mat')
@@ -92,6 +96,8 @@ plt.plot(piadh_10x_pid['x'][0], piadh_10x_pid['y'][0])
 plt.xlabel('Displacement x (m)')
 plt.ylabel('Displacement y (m)')
 plt.legend(['Baseline', 'No correction', 'With correction'], loc='lower left')
+
+fig.savefig(script_directory + '/../datasets/reproduce_plots/ground_projection.pdf', bbox_inches='tight')
 
 # Plot the left and right foot pitch to compare PI weights
 figsize= (6,3.5)
@@ -128,6 +134,8 @@ plt.xlabel('Time (s)')
 plt.legend(['$w=0$', '$w=1$', '$w=10$', '$w=20$', '$w=100$'], bbox_to_anchor=(0.91, -0.06), loc="lower right",
                 bbox_transform=fig.transFigure, ncol=5, columnspacing=0.8)
 
+fig.savefig(script_directory + '/../datasets/reproduce_plots/pi_tradeoff_foot_pitch_paper.pdf', bbox_inches='tight')
+
 # Plot the data from robot experiments
 script_directory = os.path.dirname(os.path.abspath(__file__))
 mpc_path = os.path.join(script_directory, "../datasets/reproduce_plots/robot_tests/robot_logger_device_2024_06_18_11_46_54.mat")
@@ -149,7 +157,7 @@ joints_considered = ['torso_yaw', 'neck_yaw', 'l_shoulder_pitch', 'l_elbow']
 
 sets = ['desired', 'measured', 'postural']
 
-figsize = (9.5, 9)
+figsize = (9.55, 9)
 
 fig = plt.figure(figsize=figsize)
 
@@ -159,6 +167,8 @@ change_times = [n, n+dt, n+2*dt, n+3*dt]
 start_time = dcm_file['/robot_logger_device/cmw/joints/positions/postural/timestamps'][1250]
 
 dcm_timestamps = dcm_file['/robot_logger_device/cmw/joints/positions/postural/timestamps'][1250:] - start_time
+
+legend_labels = ['controller desired', 'measured', 'MANN generated']
 
 #DCM result
 for joint in joints_considered:
@@ -180,15 +190,17 @@ for joint in joints_considered:
     for metric in sets:
         ax.plot(dcm_timestamps,
                 np.squeeze(dcm_file['/robot_logger_device/cmw/joints/positions/' + metric + '/data'][1250:,:,controlled_joints.index(joint)]))
-        ax.set_title(joint.replace("_", " ").capitalize(), fontsize=20, pad=2.0)
+        ax.set_title(joint.replace("_", " ").capitalize(), fontsize=18, pad=2.0)
 
 ax.set_xlabel("Time (s)", fontsize=16)
 plt.subplots_adjust(left=0.1,
                     right=0.95,
                     hspace=0.2)
 fig.text(0.025, 0.5, 'Angle (rad)', va='center', rotation='vertical', fontsize=16)
-plt.legend(['forward', 'side right', 'backward'] + sets, bbox_to_anchor=(0.5, -0.00), loc="lower center",
-                bbox_transform=fig.transFigure, ncol=6, fontsize=14, columnspacing=0.5)
+plt.legend(['forward', 'side right', 'backward'] + legend_labels, bbox_to_anchor=(0.5, -0.00), loc="lower center",
+                bbox_transform=fig.transFigure, ncol=6, fontsize=12, columnspacing=0.5)
+
+fig.savefig(script_directory + '/../datasets/reproduce_plots/dcm_joint_plots.pdf', bbox_inches='tight')
 
 sets_mpc = ['cmw/joints_state/positions/desired', 'joints_state/positions', 'cmw/joints_state/positions/mann']
 
@@ -237,14 +249,16 @@ for joint in joints_considered:
             ax.plot(mpc_timestamps, np.squeeze(mpc_file['/robot_logger_device/' + metric + '/data'][735+650:735+650+len(mpc_timestamps),:,controlled_joints_joint_state.index(joint)]))
         else:
             ax.plot(mpc_timestamps, np.squeeze(mpc_file['/robot_logger_device/' + metric + '/data'][650:,:,controlled_joints.index(joint)]))
-        ax.set_title(joint.replace("_", " ").capitalize(), fontsize=20, pad=2.0)
+        ax.set_title(joint.replace("_", " ").capitalize(), fontsize=18, pad=2.0)
 
 ax.set_xlabel("Time (s)", fontsize=16)
 plt.subplots_adjust(left=0.1,
                     right=0.95,
                     hspace=0.2)
 fig.text(0.025, 0.5, 'Angle (rad)', va='center', rotation='vertical', fontsize=16)
-plt.legend(['forward', 'side right', 'backward'] + sets, bbox_to_anchor=(0.5, -0.00), loc="lower center",
-                bbox_transform=fig.transFigure, ncol=6, fontsize=14, columnspacing=0.5)
+plt.legend(['forward', 'side right', 'backward'] + legend_labels, bbox_to_anchor=(0.5, -0.00), loc="lower center",
+                bbox_transform=fig.transFigure, ncol=6, fontsize=12, columnspacing=0.5)
+
+fig.savefig(script_directory + '/../datasets/reproduce_plots/mpc_joint_plots.pdf', bbox_inches='tight')
 
 plt.show()
