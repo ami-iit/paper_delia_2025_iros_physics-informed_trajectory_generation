@@ -17,7 +17,7 @@ https://github.com/user-attachments/assets/00144d6f-c059-47f7-9e19-f2533a9a40a1
 </div>
 
 <div align="center">
-    <a href="#installation"> <b> Installation </b> | </a> <a href="https://github.com/ami-iit/paper_delia_2025_iros_physics-informed_trajectory_generation/tree/main"> <b> Paper </b>  | </a> <a href="https://huggingface.co/datasets/evelyd/paper_delia_2025_iros_physics-informed_trajectory_generation_dataset"> <b> Dataset </b> </a>
+    <a href="#installation"> <b> Installation </b> | <a href="https://github.com/ami-iit/paper_delia_2025_iros_physics-informed_trajectory_generation/main"> <b> Paper </b>  | </a> </a> <a href="http://arxiv.org/abs/2509.24697"> <b> arXiv </b>  | </a> <a href="https://huggingface.co/datasets/evelyd/paper_delia_2025_iros_physics-informed_trajectory_generation_dataset"> <b> Dataset </b> </a>
 </div>
 
 ## Installation
